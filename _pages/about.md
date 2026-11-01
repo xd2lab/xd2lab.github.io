@@ -526,7 +526,7 @@ redirect_from:
     </div>
     <div class="news-item">
       <div class="news-date">Jun 2026</div>
-      <div class="news-content"><i class="fas fa-trophy" style="color: var(--lab-primary);"></i> Rohit Kanchi wins <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7471734366985973760/" target="_blank"><strong>2026 AIAA Aviation MDO Best Student Paper Runner-Up</strong></a> (\$1,000) &mdash; <a href="https://arxiv.org/abs/2605.04884" target="_blank">paper</a>.</div>
+      <div class="news-content"><i class="fas fa-trophy" style="color: var(--lab-primary);"></i> Rohit Kanchi wins <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7471734366985973760/" target="_blank"><strong>2026 AIAA Aviation MDO Best Student Paper Runner-Up</strong></a> (\$1,000) &mdash; <a href="https://arxiv.org/abs/2605.04884" target="_blank">paper</a>.<br><a href="/images/news/aiaa_mdo_award_2026.jpg" target="_blank"><img src="/images/news/aiaa_mdo_award_2026.jpg" alt="Rohit Kanchi receives the 2026 AIAA MDO Best Student Paper Runner-Up certificate at AIAA AVIATION 2026" style="max-width: 280px; width: 100%; margin-top: 6px; border-radius: 6px;"></a></div>
     </div>
     <div class="news-item">
       <div class="news-date">Jun 2026</div>
