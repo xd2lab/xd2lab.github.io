@@ -51,6 +51,18 @@ phd_students:
       linkedin: "https://www.linkedin.com/in/rohit-kanchi-7190b0190/"
       google_scholar: "https://scholar.google.com/citations?user=vM35l1YAAAAJ&hl=en"
 
+  - name: "Patrick Park"
+    photo: "/images/team/patrick_park.jpg"
+    position: "Ph.D. Student"
+    affiliation: "University of Tennessee, Knoxville"
+    education:
+      - degree: "B.S."
+        field: "Mechanical Engineering"
+        institution: "University of Tennessee at Martin"
+        year: 2023
+    links:
+      linkedin: "https://www.linkedin.com/in/patrickprestonpark/"
+
 masters_students:
   - name: "Max Howell"
     photo: "/images/team/max_howell.jpg"
