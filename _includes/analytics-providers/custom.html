@@ -7,4 +7,16 @@
   gtag('js', new Date());
   gtag('config', '{{ site.analytics.google.tracking_id }}');
 </script>
+{% assign sc = site.analytics.statcounter %}
+{% if sc.project and sc.project != "" %}
+<!-- Statcounter (invisible counter) -->
+<script>
+  var sc_project={{ sc.project }};
+  var sc_invisible=1;
+  var sc_security="{{ sc.security }}";
+</script>
+<script src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript><div class="statcounter"><a title="Web Analytics" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/{{ sc.project }}/0/{{ sc.security }}/1/" alt="Web Analytics" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter code -->
+{% endif %}
 <!-- end custom analytics snippet -->

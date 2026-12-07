@@ -75,6 +75,9 @@ analytics:
   provider: "custom" # false (default), "google", "google-universal", "custom"
   google:
     tracking_id: "G-P319KY3E7E"
+  statcounter: # invisible StatCounter tracker; copy both values from the StatCounter install code (sc_project, sc_security). Leave project empty to turn it off.
+    project: "13380035"
+    security: "792e47ad"
 
 # Site Author
 author:
