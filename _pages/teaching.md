@@ -1,13 +1,13 @@
 ---
 layout: archive
-title: "Teaching"
+title: "Teaching at the University of Tennessee, Knoxville"
 permalink: /teaching/
 author_profile: false
 redirect_from:
   - /resume
 ---
 
-## Teaching at the University of Tennessee, Knoxville
+## Upcoming courses
 
 ### AE 363 — Structural Analysis of Aerospace Vehicles
 
@@ -22,6 +22,8 @@ Flight loads, stress analysis, and buckling, with applications to thin-walled wi
 Students train and validate neural networks on engineering data using PyTorch and JAX. Both sections share lectures and labs, with a research project for ME 621.
 
 ---
+
+## Past courses
 
 ### ME 391 — Engineering Analysis
 
@@ -41,14 +43,12 @@ Student evaluation (TNVoice, Q1–Q8 average) · **4.53/5.00**
 
 ---
 
-Recently, I organized a visualization workshop for about 20 students at LAE, MIT. 
-Here are the slides and code for the workshop
-[Visualization workshop, LAE, MIT](https://github.com/SichengHe/LAE_workshop)
+## Workshops and teaching assistantships
 
-<img src="../images/teaching/workshop.png" width="400">
+I organized a visualization workshop for about 20 students at MIT’s Laboratory for Aviation and the Environment. [Workshop slides and code](https://github.com/SichengHe/LAE_workshop)
 
+<img src="../images/teaching/workshop.png" width="400" alt="Visualization workshop at MIT">
 
-Teaching experience:
 * [AE 588, MDO](https://bulletin.engin.umich.edu/courses/aero/), Graduate student instructor (GSI). Instructor: [Prof. Joaquim R. R. A. Martins](https://aero.engin.umich.edu/people/martins-joaquim-r-r-a/).
 * [ME 335, heat transfer](https://www.ji.sjtu.edu.cn/academics/courses/present-course-offerings/), undergraduate teaching assistant (TA). Instructor: [Prof. Qiang Zhang](https://www.linkedin.com/in/qiang-zhang-a9345a16/?originalSubdomain=uk).
 
