@@ -31,6 +31,22 @@ Students train and validate neural networks on engineering data using PyTorch an
 
 Numerical methods for engineering applications, integrating mathematical foundations, Python programming, and interactive computational demonstrations.
 
+<figure class="teaching-demo" id="newtons-method">
+  <video controls playsinline preload="none" width="1920" height="1080"
+         poster="{{ '/images/teaching/me391-newton-arm.jpg' | relative_url }}"
+         aria-labelledby="newton-title" aria-describedby="newton-summary">
+    <source src="{{ '/assets/videos/me391-newton-arm.mp4' | relative_url }}" type="video/mp4">
+    <a href="{{ '/assets/videos/me391-newton-arm.mp4' | relative_url }}">Download the Newton’s method animation</a>
+  </video>
+  <figcaption>
+    <p class="teaching-demo-meta">Lecture 9 <span>·</span> 64 seconds <span>·</span> Silent</p>
+    <h4 id="newton-title">Newton’s method on a robot arm</h4>
+    <p id="newton-summary">How far should the shoulder and elbow turn to reach the red star? The orange and purple arrows show how each joint moves the hand. They are the two columns of the Jacobian. Newton’s method combines those motions and cuts the miss from 52 cm to 13 cm in one step.</p>
+    <p>Watch the two arrows as the arm straightens. What direction becomes hard to reach?</p>
+    <p class="teaching-demo-credit">Thank you to Grant Sanderson of <a href="https://www.3blue1brown.com/lessons/manim-demo/">3Blue1Brown</a> for creating Manim and inspiring me to teach through animation. I made this demo with <a href="https://www.manim.community/">Manim Community Edition</a>.</p>
+  </figcaption>
+</figure>
+
 Student evaluation (TNVoice, Q1–Q8 average) · **4.12/5.00**
 
 ### ME 599 — Engineering Design Optimization
