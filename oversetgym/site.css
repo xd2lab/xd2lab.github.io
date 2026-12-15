@@ -29,12 +29,7 @@
 #og .og-tabs a[aria-current]::after {position:absolute;content:"";height:3px;background:var(--teal);inset:auto 0 -1px}
 #og .og-tools {gap:20px}
 #og .og-tools a {gap:6px;font-size:14px}
-#og #og-watch,#og #og-return {color:var(--teal)}
-#og #og-watch:hover,#og #og-return:hover {color:var(--navy)}
 #og .og-switch a:focus-visible {outline-offset:-3px}
-#og #og-movie {display:block;width:100%;height:auto;aspect-ratio:16/9;background:#111}
-#og #og-movie:focus-visible {outline:3px solid #108489;outline-offset:-3px}
-#og #og-film .og-story p:last-child {font-size:14px}
 #og .og-scale {width:24px;height:9px;border-radius:2px;margin-right:7px;background:linear-gradient(90deg,#1367af,#7fc0da,#f1ebd7,#e87646,#981536)}
 #og .og-window {position:relative;height:clamp(528px,calc(100svh - 301px),706px);background:#f6f9fb;isolation:isolate}
 #og iframe {display:block;position:relative;z-index:1;border:0;margin:0;width:100%;max-width:none;height:100%;background:transparent}
@@ -67,8 +62,7 @@
 }
 @media(max-width:760px) {
  #og .og-tools {gap:12px}
- #og .og-tools .og-long,#og .og-expand span {display:none}
- #og #og-watch > span::first-letter {text-transform:uppercase}
+ #og .og-expand span {display:none}
 }
 @media(max-width:660px) {
  #og {width:calc(100% - 24px);font-size:16px}
@@ -98,6 +92,4 @@
 }
 @media(max-width:370px) {
  #og .og-tabs {gap:9px}
- #og #og-watch > span {display:none}
- #og #og-watch {padding:0 4px}
 }

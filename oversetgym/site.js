@@ -13,13 +13,13 @@
   const cases = {
     jetfoil:fan,
     solution:{
-      ...fan, title:'JetFoil 04F wall fields', frame:'jetfoil.html?mode=solution&field=cp&v=3',
+      ...fan, title:'JetFoil 04F wall fields', frame:'jetfoil.html?mode=solution&field=cp&v=4',
       html:'<h2>Wall fields in a crosswind</h2>'+
-        '<p>Choose <strong>Play</strong> to follow the pressure coefficient (C<sub>p</sub>) through 16 recorded steps, or drag the slider. Orbit the fan and click a blade to read its value. The colour scale saturates at ±120. Probe readings keep the full range.</p>'+
+        '<p>The 16 pressure coefficient snapshots loop from step 489 to 504. Drag to orbit or pinch to zoom. Click a face to pause and read its value, or use the slider to choose a step. The colour scale saturates at ±120. Probe readings keep the full range.</p>'+
         '<p>ADflow · 12.4 m/s crosswind · 10,478 rpm. The rotor advances 0.5° every 7.95 µs. Wall pressure relative to 101.325 kPa and the skin friction coefficient magnitude are available at step 489.</p>'+
         '<p><a href="'+repo+'/blob/main/VERIFICATION.md#jetfoil-04f-wall-fields">How the fields were mapped →</a></p>',
       run:'Inspect the surface data',
-      hint:'Step 489 loads 3.34 MB. The remaining pressure coefficient frames load on demand (3.94 MB). Rebuilding the sequence requires the original ADflow wall files.',
+      hint:'The first step loads 3.34 MB. Playback loads the other 15 steps once (3.94 MB). Rebuilding the sequence requires the original ADflow wall files.',
       detail:repo+'/blob/main/tools/jetfoil_04f_surface.py',
       cmd:'python3 tools/jetfoil_04f_surface.py \\\n  ta_LT_nac_rec09_000_surf_Timestep0009.cgns \\\n  --out wall-0489.bin --joins wall-0489-joins.bin\npython3 tools/jetfoil_04f_passage.py .'
     },
@@ -41,35 +41,16 @@
   const viewer=$('og-viewer'), loading=$('og-loading'), fallback=$('og-static')
   const links=[...document.querySelectorAll('.og-tabs a')]
   const expand=document.querySelector('.og-expand')
-  const movie=$('og-movie'), watch=$('og-watch'), back=$('og-return')
   let current
   function render(){
     const hash=location.hash.slice(1)
-    const video=hash==='video'
-    const key=video||Object.hasOwn(cases,hash)?hash:'jetfoil'
+    // Keep previously shared #video URLs pointing to the live Cp viewer.
+    if(hash==='video')history.replaceState(history.state,'','#solution')
+    const key=Object.hasOwn(cases,hash)?hash:'solution'
     links.forEach(link=>{
       if(link.hash==='#'+key)link.setAttribute('aria-current','true')
       else link.removeAttribute('aria-current')
     })
-    const active=document.activeElement
-    watch.hidden=key!=='jetfoil' && key!=='solution'
-    expand.hidden=$('og-case').hidden=viewer.parentElement.hidden=document.querySelector('.og-run').hidden=video
-    movie.hidden=$('og-film').hidden=back.hidden=!video
-    if(video){
-      back.href=current==='jetfoil'?'#jetfoil':'#solution'
-      if(!movie.src){
-        movie.poster='jetfoil-cp.jpg'
-        movie.src=$('og-mp4').href
-      }
-      if(active===watch)back.focus({preventScroll:true})
-      if(active===watch || !matchMedia('(prefers-reduced-motion: reduce)').matches){
-        movie.play().catch(()=>{}) // Native controls remain available if autoplay is blocked.
-      }
-      return
-    }
-    movie.pause()
-    if(active===back)watch.focus({preventScroll:true})
-    // Keep the camera, layer settings and probe when returning from the video.
     if(current===key)return
     current=key
     const next=cases[key]
