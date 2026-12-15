@@ -13,15 +13,15 @@
   const cases = {
     jetfoil:fan,
     solution:{
-      ...fan, title:'JetFoil 04F wall fields', frame:'jetfoil.html?mode=solution&v=2',
+      ...fan, title:'JetFoil 04F wall fields', frame:'jetfoil.html?mode=solution&field=cp&v=3',
       html:'<h2>Wall fields in a crosswind</h2>'+
-        '<p>Switch between pressure relative to 101.325 kPa, pressure coefficient and skin friction magnitude. The colour scale saturates at the labelled limits. Click to read the value even when it falls outside the colour scale.</p>'+
-        '<p>ADflow snapshot 489 of 504 · 12.4 m/s crosswind · 10,478 rpm. The rotor stays at 235.5° for this instant. The viewer skips blanked cells to reveal the active surfaces underneath.</p>'+
+        '<p>Choose <strong>Play</strong> to follow the pressure coefficient (C<sub>p</sub>) through 16 recorded steps, or drag the slider. Orbit the fan and click a blade to read its value. The colour scale saturates at ±120. Probe readings keep the full range.</p>'+
+        '<p>ADflow · 12.4 m/s crosswind · 10,478 rpm. The rotor advances 0.5° every 7.95 µs. Wall pressure relative to 101.325 kPa and the skin friction coefficient magnitude are available at step 489.</p>'+
         '<p><a href="'+repo+'/blob/main/VERIFICATION.md#jetfoil-04f-wall-fields">How the fields were mapped →</a></p>',
       run:'Inspect the surface data',
-      hint:'Opening this tab loads 3.34 MB of data for 570,253 active wall cells, including the blade roots and shroud. To rebuild both files, use the original ADflow surface output. The grid ZIP contains geometry and cuts.',
+      hint:'Step 489 loads 3.34 MB. The remaining pressure coefficient frames load on demand (3.94 MB). Rebuilding the sequence requires the original ADflow wall files.',
       detail:repo+'/blob/main/tools/jetfoil_04f_surface.py',
-      cmd:'python3 tools/jetfoil_04f_surface.py \\\n  ta_LT_nac_rec09_000_surf_Timestep0009.cgns \\\n  --out wall-0489.bin --joins wall-0489-joins.bin'
+      cmd:'python3 tools/jetfoil_04f_surface.py \\\n  ta_LT_nac_rec09_000_surf_Timestep0009.cgns \\\n  --out wall-0489.bin --joins wall-0489-joins.bin\npython3 tools/jetfoil_04f_passage.py .'
     },
     gust:{
       title:'Tandem wings in a gust', frame:'cases.html?case=gust',
@@ -58,7 +58,7 @@
     if(video){
       back.href=current==='jetfoil'?'#jetfoil':'#solution'
       if(!movie.src){
-        movie.poster='jetfoil-pressure.jpg'
+        movie.poster='jetfoil-cp.jpg'
         movie.src=$('og-mp4').href
       }
       if(active===watch)back.focus({preventScroll:true})
