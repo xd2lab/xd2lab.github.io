@@ -1,0 +1,84 @@
+#og { --navy:#15364d;--teal:#006f71;--rule:#d6e1e7;--text:#40596a; width: min(1152px, calc(100% - 64px));margin: 0 auto; font-family:"Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;font-size:17px;line-height:1.55;color:var(--text); }
+#og * {box-sizing:border-box}
+#og [hidden] {display:none!important}
+#og a {color:var(--teal);text-decoration:none;font-weight:700}
+#og a:hover {text-decoration:underline;text-underline-offset:3px}
+#og a:focus-visible,#og button:focus-visible {outline:3px solid #108489;outline-offset:3px}
+#og h1,#og h2 {font-family:inherit;padding:0;margin:0;color:var(--navy);border:0;line-height:1.15;letter-spacing:-.025em;font-weight:700}
+#og p {margin:8px 0 0}
+#og h2 {font-size:26px}
+#og .og-intro {display:flex;align-items:center;justify-content:space-between;gap:16px;margin:30px 0 24px}
+#og h1 {font-size:44px;display:flex;align-items:center;gap:10px;letter-spacing:-.038em}
+#og h1 img {width:86px;margin:0;display:block;max-height:54px}
+#og .og-intro p {font-size:17px;line-height:1.45}
+#og .og-actions {display:flex;gap:10px;align-items:center;flex-shrink:0}
+#og .og-button,#og .og-download {display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 15px;font-size:15px;line-height:20px;white-space:nowrap;color:var(--navy);border:1px solid #bfced8;border-radius:6px}
+#og .og-button:hover,#og .og-download:hover {background:#f1f7f8;border-color:var(--teal);text-decoration:none}
+#og .og-button.primary {color:white;background:var(--navy);border-color:var(--navy)}
+#og .og-button.primary:hover {background:var(--lab-primary)}
+#og .og-button small {font-size:12px;font-weight:400}
+#og .og-explorer {margin:0;border:1px solid #c8d9e2;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 4px 14px #0a344807}
+#og .og-switch,#og .og-tabs,#og .og-tabs a,#og .og-expand {display:flex;align-items:center}
+#og .og-switch {justify-content:space-between;background:#f4f7fa;border-bottom:1px solid var(--rule);padding:0 19px;gap:10px}
+#og .og-tabs {gap:25px}
+#og .og-tabs a,#og .og-expand {color:#50697c;font-size:15px;min-height:50px;position:relative;white-space:nowrap;line-height:1.1}
+#og .og-tabs a span {white-space:pre}
+#og .og-tabs a b {display:none}
+#og .og-tabs a[aria-current] {color:var(--teal)}
+#og .og-tabs a:hover,#og .og-expand:hover {color:var(--teal);text-decoration:none}
+#og .og-tabs a[aria-current]::after {position:absolute;content:"";height:3px;background:var(--teal);inset:auto 0 -1px}
+#og .og-expand {gap:7px;font-size:14px}
+#og .og-scale {width:24px;height:9px;border-radius:2px;margin-right:7px;background:linear-gradient(90deg,#1367af,#7fc0da,#f1ebd7,#e87646,#981536)}
+#og .og-window {position:relative;height:clamp(528px,calc(100svh - 301px),706px);background:#f6f9fb;isolation:isolate}
+#og iframe {display:block;position:relative;z-index:1;border:0;margin:0;width:100%;max-width:none;height:100%;background:transparent}
+#og .og-loading {position:absolute;inset:0;display:grid;place-content:center;color:var(--teal)}
+#og-static {position:absolute;inset:0;background:white;text-align:center;padding:15px}
+#og-static img {height:85%;width:100%;object-fit:contain}
+#og .og-case,#og .og-run,#og .og-research {display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:46px;padding:32px 0;border-bottom:1px solid var(--rule)}
+#og .og-story {max-width:785px}
+#og .og-stack {text-align:right;font-size:15px;display:grid;justify-items:end;gap:9px}
+#og .og-download {color:var(--teal);border-color:#b3cfd2}
+#og .og-run,#og .og-research {grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+#og .og-run {font-size:16px}
+#og .og-snippet {background:#122d41;border-radius:7px;position:relative;min-width:0;padding:36px 18px 14px}
+#og .og-snippet pre,#og .og-snippet code {display:block;line-height:1.8;overflow-x:auto;white-space:pre;border:0;background:none;font-size:13px;color:#dcf6f7;margin:0;padding:0;font-family:ui-monospace,Menlo,Consolas,monospace}
+#og .og-snippet button {position:absolute;right:10px;top:7px;color:white;background:#23475e;font-size:12px;padding:3px 10px;border:1px solid #52758b;border-radius:4px;cursor:pointer}
+#og .og-label {text-transform:uppercase;letter-spacing:.11em;font-size:12px;color:var(--teal);font-weight:700;margin:0 0 12px}
+#og .og-research video {width:100%;display:block;border-radius:6px}
+#og .og-research a {display:inline-block;margin-top:15px}
+#og .og-credits {font-size:15px;padding:14px 0 0;margin:0}
+#site-nav a[href$="/oversetgym/"] {color:var(--lab-primary);font-weight:700}
+@media(max-width:944px) {
+ #og {width:calc(100% - 36px)}
+ #og .og-intro {align-items:flex-start;flex-direction:column;gap:13px;margin:23px 0 18px}
+ #og .og-intro p {font-size:16px}
+ #og .og-window {height:585px}
+ #og .og-run,#og .og-case,#og .og-research {grid-template-columns:100%;gap:19px;padding:24px 0}
+ #og .og-research video {max-width:620px}
+ #og .og-stack {display:flex;align-items:center;text-align:left;gap:13px;flex-wrap:wrap}
+ #og .og-tabs {gap:17px}
+}
+@media(max-width:660px) {
+ #og {width:calc(100% - 24px);font-size:16px}
+ #og h1 {font-size:35px;gap:7px}
+ #og h1 img {width:67px;height:41px}
+ #og h2 {font-size:23px}
+ #og .og-intro {margin:18px 3px 16px}
+ #og .og-button,#og .og-download {padding:8px 11px;font-size:14px;gap:6px}
+ #og .og-tabs a {font-size:14px;min-height:44px}
+ #og .og-expand {min-height:44px;padding:0 2px}
+ #og .og-switch {padding:0 10px}
+ #og .og-expand span,#og .og-tabs a span {display:none}
+ #og .og-tabs a b {display:inline}
+ #og .og-tabs {gap:14px}
+ #og .og-scale {width:15px;margin-right:4px}
+ #og .og-window {height:clamp(436px,61svh,540px)}
+ #og .og-case,#og .og-run,#og .og-research,#og .og-credits {padding:22px 4px}
+}
+@media(max-width:400px) {
+ #og .og-tabs {gap:12px}
+ #og .og-tabs a {font-size:13px}
+ #og .og-scale,#og .og-button small {display:none}
+ #og .og-switch {padding:0 8px;gap:4px}
+ #og .og-button {padding:8px 10px}
+}

@@ -352,6 +352,13 @@ redirect_from:
   line-height: 1.4;
 }
 
+#oversetgym h2 a { color: var(--lab-heading); text-decoration: none; }
+#oversetgym h2 a:hover { text-decoration: underline; }
+.og-home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7em 1em; margin: 1.25em 0 0; }
+.og-home-actions a { font-size: 0.92em; font-weight: 700; }
+.og-home-actions a:first-child { border-radius: 5px; background: var(--lab-primary); color: white; padding: 0.55em 0.9em; text-decoration: none; }
+.og-home-actions a:first-child:hover { background: var(--lab-primary-dark); }
+
 .featured-status {
   color: #666;
   font-style: italic;
@@ -377,7 +384,7 @@ redirect_from:
 <div class="main-content">
 
 <!-- Featured (pinned): OversetGym -->
-<div class="featured-section">
+<div class="featured-section" id="oversetgym">
   <div class="featured-video">
     <video autoplay muted loop playsinline preload="metadata" poster="/images/oversetgym_poster.jpg">
       <source src="/files/oversetgym_demo.mp4" type="video/mp4">
@@ -386,9 +393,9 @@ redirect_from:
   </div>
   <div class="featured-text">
     <span class="featured-tag">Featured</span>
-    <h2>OversetGym</h2>
-    <p>Gym-style environments on moving overset grids: aircraft that maneuver, interact through their wakes, and fly through gusts, simulated with unsteady RANS.</p>
-    <p class="featured-status">To be released.</p>
+    <h2><a href="/oversetgym/">OversetGym</a></h2>
+    <p>Explore moving overset grids for wings flying through gusts, a ducted fan and a cylinder. Download a grid or reproduce it from an editable recipe with OversetGym Mesh.</p>
+    <p class="og-home-actions"><a href="/oversetgym/">Explore interactive meshes <span aria-hidden="true">&rarr;</span></a> <a href="https://github.com/SichengHe/OversetGym-Mesh">GitHub</a></p>
   </div>
 </div>
 

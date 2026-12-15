@@ -1,0 +1,84 @@
+---
+layout: default
+title: "OversetGym"
+excerpt: "Explore interactive overset meshes and an unsteady JetFoil wall-pressure snapshot from XD² Lab. Download the grids or rebuild them from Python recipes."
+permalink: /oversetgym/
+header:
+  image: oversetgym-04f.png
+---
+<link rel="stylesheet" href="/oversetgym/site.css">
+<main id="og" class="og-page">
+  <header class="og-intro">
+    <div>
+      <h1><img src="/oversetgym/mark.svg" alt="" width="86" height="49">OversetGym</h1>
+      <p>Explore moving overset grids and inspect a CFD solution in your browser.</p>
+    </div>
+    <div class="og-actions">
+      <a class="og-button primary" href="https://github.com/SichengHe/OversetGym-Mesh"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .6C5.7.6.5 5.8.5 12.2c0 5 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.3 1 .1-.7.4-1.2.7-1.5-2.6-.3-5.2-1.3-5.2-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.6 5.4-5.2 5.7.4.3.8 1.1.8 2.2v3.2c0 .3.2.6.8.5 4.6-1.5 7.8-5.9 7.8-11C23.5 5.8 18.3.6 12 .6Z"/></svg>View on GitHub</a>
+      <a class="og-button" href="https://github.com/SichengHe/OversetGym-Mesh/archive/refs/heads/main.zip">Project ZIP <small>8.9 MB</small></a>
+    </div>
+  </header>
+  <section class="og-explorer" aria-label="Interactive mesh explorer" id="explorer">
+    <div class="og-switch">
+      <nav aria-label="Select a case" class="og-tabs">
+        <a href="#jetfoil" aria-current="true">JetFoil<span> 04F</span></a>
+        <a href="#solution"><i class="og-scale" aria-hidden="true"></i>Wall fields</a>
+        <a href="#gust"><span>Wings in a g</span><b>G</b>ust</a>
+        <a href="#cylinder">Cylinder</a>
+      </nav>
+      <a href="jetfoil.html" target="_blank" rel="noopener" class="og-expand" aria-label="Open the interactive viewer in a new tab" title="Open in a new tab">
+        <span>Expand</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+      </a>
+    </div>
+    <div class="og-window">
+      <div class="og-loading" id="og-loading" role="status">Loading the 3D view…</div>
+      <iframe id="og-viewer" title="Interactive JetFoil 04F mesh" allow="fullscreen" allowfullscreen></iframe>
+      <div id="og-static" hidden>
+        <img src="/images/oversetgym-04f.png" alt="04F cutaway, duct profile and blade section">
+        <p>WebGL could not start. Try another browser or <a href="https://github.com/SichengHe/OversetGym-Mesh/releases/download/assets-v1/media--jetfoil-04f.mp4">watch the mesh tour</a>.</p>
+      </div>
+      <noscript><p>Enable JavaScript to use the interactive viewer. <a href="jetfoil.html">Open JetFoil</a></p></noscript>
+    </div>
+  </section>
+  <section class="og-case" aria-live="polite">
+    <div class="og-story" id="og-info">
+      <h2>JetFoil 04F</h2>
+      <p>Orbit a 250 mm ducted fan, rotate its 45 blades past the 28 stationary vanes, or choose <strong>Blade grids</strong> to inspect the O-grids. The viewer draws selected surfaces from a 257-block, 19.6-million-cell mesh.</p>
+      <p><a href="#solution">Inspect wall pressure on this mesh →</a></p>
+    </div>
+    <div class="og-stack">
+      <a id="og-mesh" class="og-download" href="https://github.com/SichengHe/OversetGym-Mesh/releases/download/assets-v1/JetFoil-04F-LT_nac.zip"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg><span>04F grid and cuts · 208 MB</span></a>
+      <a id="og-recipe" href="https://github.com/SichengHe/OversetGym-Mesh/blob/main/recipes/jetfoil_04f.json">View the JSON recipe →</a>
+    </div>
+  </section>
+  <section class="og-run">
+    <div>
+      <h2 id="og-run-title">Check the 04F grid</h2>
+      <p id="og-run-caption">Run from the project root with the <a href="https://github.com/SichengHe/OversetGym-Mesh/blob/main/MACH.md">MACH environment</a>. The grid download supports static checks. The original simulation archive is required to reproduce the donor checks.</p>
+    </div>
+    <div class="og-snippet">
+      <button type="button" id="og-copy">Copy</button>
+      <pre><code id="og-code">./mesh fetch jetfoil
+unzip downloads/JetFoil-04F-LT_nac.zip -d downloads
+./mesh check-cfd downloads/LT_nac</code></pre>
+    </div>
+  </section>
+  <section class="og-research">
+    <div>
+      <p class="og-label">Flight simulation</p>
+      <h2>Two wings, one gust</h2>
+      <p>How does a follower encounter the wake of a moving wing? In this lab simulation, two wings fly 0.9 m apart through a gust. The solver reassembles the moving overset grids at each time step.</p>
+      <p>The upper panel tracks the grids in the ground frame. The lower panel shows wall pressure coefficient, vorticity and load histories from a 2.7-million-cell unsteady RANS calculation.</p>
+      <a href="#gust" data-jump>Explore the smaller prescribed-motion example →</a>
+    </div>
+    <video controls muted playsinline preload="none" poster="/images/oversetgym_poster.jpg" aria-label="Tandem wings in a gust, moving grids and unsteady RANS flow">
+      <source src="/files/oversetgym_demo.mp4" type="video/mp4">
+      <a href="/files/oversetgym_demo.mp4">Download the flight simulation</a>
+    </video>
+  </section>
+  <footer class="og-credits">
+    <p><strong>Credits</strong> &nbsp; OversetGym Mesh is developed at XD² Lab. Dewang Sahay (Purdue University) contributed the JetFoil 04F test case, mesh and time-accurate ADflow solution. The fan dimensions are research assumptions. The results have no experimental validation.</p>
+    <p><a href="https://github.com/SichengHe/OversetGym-Mesh/blob/main/recipes/README.md">Mesh recipes</a> · <a href="https://github.com/SichengHe/OversetGym-Mesh/releases/tag/assets-v1">All downloads</a> · <a href="https://github.com/SichengHe/OversetGym-Mesh/blob/main/VERIFICATION.md">Verification</a> · <a href="https://github.com/SichengHe/OversetGym-Mesh#references">References</a></p>
+  </footer>
+</main>
+<script src="/oversetgym/site.js" defer></script>
