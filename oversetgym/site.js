@@ -13,15 +13,15 @@
   const cases = {
     jetfoil:fan,
     solution:{
-      ...fan, title:'JetFoil 04F wall fields', frame:'jetfoil.html?mode=solution',
+      ...fan, title:'JetFoil 04F wall fields', frame:'jetfoil.html?mode=solution&v=2',
       html:'<h2>Wall fields in a crosswind</h2>'+
         '<p>Switch between pressure relative to 101.325 kPa, pressure coefficient and skin friction magnitude. The colour scale saturates at the labelled limits. Click to read the value even when it falls outside the colour scale.</p>'+
-        '<p>ADflow snapshot 489 of 504 · 12.4 m/s crosswind · 10,478 rpm. The rotor stays at 235.5° for this instant. Grey faces have no active sample.</p>'+
+        '<p>ADflow snapshot 489 of 504 · 12.4 m/s crosswind · 10,478 rpm. The rotor stays at 235.5° for this instant. The viewer skips blanked cells to reveal the active surfaces underneath.</p>'+
         '<p><a href="'+repo+'/blob/main/VERIFICATION.md#jetfoil-04f-wall-fields">How the fields were mapped →</a></p>',
       run:'Inspect the surface data',
-      hint:'The viewer loads a 1.58 MB field file only on this tab. It maps cell-centred values to 332,388 active surface quads. The grid ZIP contains geometry and cut surfaces. The original solver output is separate.',
+      hint:'Opening this tab loads 3.34 MB of data for 570,253 active wall cells, including the blade roots and shroud. To rebuild both files, use the original ADflow surface output. The grid ZIP contains geometry and cuts.',
       detail:repo+'/blob/main/tools/jetfoil_04f_surface.py',
-      cmd:'python3 tools/jetfoil_04f_surface.py \\\n  ta_LT_nac_rec09_000_surf_Timestep0009.cgns \\\n  --out wall-0489.bin'
+      cmd:'python3 tools/jetfoil_04f_surface.py \\\n  ta_LT_nac_rec09_000_surf_Timestep0009.cgns \\\n  --out wall-0489.bin --joins wall-0489-joins.bin'
     },
     gust:{
       title:'Tandem wings in a gust', frame:'cases.html?case=gust',
@@ -41,17 +41,38 @@
   const viewer=$('og-viewer'), loading=$('og-loading'), fallback=$('og-static')
   const links=[...document.querySelectorAll('.og-tabs a')]
   const expand=document.querySelector('.og-expand')
+  const movie=$('og-movie'), watch=$('og-watch'), back=$('og-return')
   let current
   function render(){
     const hash=location.hash.slice(1)
-    const key=Object.hasOwn(cases,hash)?hash:'jetfoil'
-    const next=cases[key]
-    if(current===key)return
-    current=key
+    const video=hash==='video'
+    const key=video||Object.hasOwn(cases,hash)?hash:'jetfoil'
     links.forEach(link=>{
       if(link.hash==='#'+key)link.setAttribute('aria-current','true')
       else link.removeAttribute('aria-current')
     })
+    const active=document.activeElement
+    watch.hidden=key!=='jetfoil' && key!=='solution'
+    expand.hidden=$('og-case').hidden=viewer.parentElement.hidden=document.querySelector('.og-run').hidden=video
+    movie.hidden=$('og-film').hidden=back.hidden=!video
+    if(video){
+      back.href=current==='jetfoil'?'#jetfoil':'#solution'
+      if(!movie.src){
+        movie.poster='jetfoil-pressure.jpg'
+        movie.src=$('og-mp4').href
+      }
+      if(active===watch)back.focus({preventScroll:true})
+      if(active===watch || !matchMedia('(prefers-reduced-motion: reduce)').matches){
+        movie.play().catch(()=>{}) // Native controls remain available if autoplay is blocked.
+      }
+      return
+    }
+    movie.pause()
+    if(active===back)watch.focus({preventScroll:true})
+    // Keep the camera, layer settings and probe when returning from the video.
+    if(current===key)return
+    current=key
+    const next=cases[key]
     expand.href=next.frame
     $('og-info').innerHTML=next.html
     $('og-mesh').href=files+next.file

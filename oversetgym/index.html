@@ -1,12 +1,12 @@
 ---
 layout: default
 title: "OversetGym"
-excerpt: "Explore interactive overset meshes and an unsteady JetFoil wall-pressure snapshot from XD² Lab. Download the grids or rebuild them from Python recipes."
+excerpt: "Explore overset meshes, watch the JetFoil wall pressure change as the rotor turns, and probe a CFD snapshot from XD² Lab."
 permalink: /oversetgym/
 header:
   image: oversetgym-04f.png
 ---
-<link rel="stylesheet" href="/oversetgym/site.css">
+<link rel="stylesheet" href="/oversetgym/site.css?v=2">
 <main id="og" class="og-page">
   <header class="og-intro">
     <div>
@@ -26,9 +26,19 @@ header:
         <a href="#gust"><span>Wings in a g</span><b>G</b>ust</a>
         <a href="#cylinder">Cylinder</a>
       </nav>
-      <a href="jetfoil.html" target="_blank" rel="noopener" class="og-expand" aria-label="Open the interactive viewer in a new tab" title="Open in a new tab">
-        <span>Expand</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
-      </a>
+      <div class="og-tools">
+        <a id="og-watch" href="#video" aria-label="Play video of JetFoil wall pressure" aria-controls="og-movie" hidden>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3a1 1 0 0 1 1.5-.86l11 7a1 1 0 0 1 0 1.72l-11 7A1 1 0 0 1 5 17Z"/></svg>
+          <span><span class="og-long">Play </span>video</span>
+        </a>
+        <a id="og-return" href="#solution" aria-label="Back to the 3D viewer" hidden>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 4l-6 6 6 6M3 10h14"/></svg>
+          <span><span class="og-long">Back to </span>3D</span>
+        </a>
+        <a href="jetfoil.html" target="_blank" rel="noopener" class="og-expand" aria-label="Open the interactive viewer in a new tab" title="Open in a new tab">
+          <span>Expand</span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+        </a>
+      </div>
     </div>
     <div class="og-window">
       <div class="og-loading" id="og-loading" role="status">Loading the 3D view…</div>
@@ -37,10 +47,22 @@ header:
         <img src="/images/oversetgym-04f.png" alt="04F cutaway, duct profile and blade section">
         <p>WebGL could not start. Try another browser or <a href="https://github.com/SichengHe/OversetGym-Mesh/releases/download/assets-v1/media--jetfoil-04f.mp4">watch the mesh tour</a>.</p>
       </div>
-      <noscript><p>Enable JavaScript to use the interactive viewer. <a href="jetfoil.html">Open JetFoil</a></p></noscript>
+      <noscript><p>Enable JavaScript to use the interactive viewer. <a href="jetfoil-pressure.mp4">Watch the JetFoil pressure video</a></p></noscript>
+    </div>
+    <video id="og-movie" controls muted playsinline preload="none" aria-labelledby="og-movie-title" aria-describedby="og-movie-caption" hidden></video>
+  </section>
+  <section class="og-case" id="og-film" hidden>
+    <div class="og-story">
+      <h2 id="og-movie-title">JetFoil 04F in a crosswind</h2>
+      <p id="og-movie-caption">Follow three magenta blades through a turn, then look inside the duct. The final view shows wall pressure relative to a moving average over 96 time steps. Each sequence replays part of the same ADflow run in slow motion.</p>
+      <p>Pressure animations by Dewang Sahay · 04F / XV1</p>
+    </div>
+    <div class="og-stack">
+      <a class="og-download" id="og-mp4" href="jetfoil-pressure.mp4" download><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Download MP4 · 4.9 MB</a>
+      <a href="#solution" data-jump>Probe the wall fields →</a>
     </div>
   </section>
-  <section class="og-case" aria-live="polite">
+  <section class="og-case" id="og-case" aria-live="polite">
     <div class="og-story" id="og-info">
       <h2>JetFoil 04F</h2>
       <p>Orbit a 250 mm ducted fan, rotate its 45 blades past the 28 stationary vanes, or choose <strong>Blade grids</strong> to inspect the O-grids. The viewer draws selected surfaces from a 257-block, 19.6-million-cell mesh.</p>
@@ -81,4 +103,4 @@ unzip downloads/JetFoil-04F-LT_nac.zip -d downloads
     <p><a href="https://github.com/SichengHe/OversetGym-Mesh/blob/main/recipes/README.md">Mesh recipes</a> · <a href="https://github.com/SichengHe/OversetGym-Mesh/releases/tag/assets-v1">All downloads</a> · <a href="https://github.com/SichengHe/OversetGym-Mesh/blob/main/VERIFICATION.md">Verification</a> · <a href="https://github.com/SichengHe/OversetGym-Mesh#references">References</a></p>
   </footer>
 </main>
-<script src="/oversetgym/site.js" defer></script>
+<script src="/oversetgym/site.js?v=2" defer></script>
