@@ -47,6 +47,11 @@ Numerical methods for engineering applications, integrating mathematical foundat
   </figcaption>
 </figure>
 
+> “The videos shown in class are very helpful when understanding something. especially because a lot of the concepts we learn are new and can be hard.”
+>
+> — Anonymous student, ME 391, Fall 2026, UTK TNVoice course evaluation
+{: .teaching-feedback aria-label="Student feedback on the ME 391 video series"}
+
 Student evaluation (TNVoice, Q1–Q8 average) · **4.12/5.00**
 
 ### ME 599 — Engineering Design Optimization

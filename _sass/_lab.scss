@@ -157,3 +157,16 @@ h1, h2 {
     gap: 1em;
   }
 }
+
+.teaching-feedback {
+  margin: 1.4em 0;
+  border-color: var(--lab-primary);
+
+  p { margin: 0; text-wrap: balance; }
+  p + p {
+    margin-top: 0.45em;
+    font-size: 0.85em;
+    font-style: normal;
+    color: var(--lab-muted);
+  }
+}
