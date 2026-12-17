@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>XD² Lab · shared page</title>
+<style>
+  body { margin: 0; background: #f3f5f1; color: #16202a; font: 16px/1.55 Georgia, "Times New Roman", serif; }
+  main { max-width: 34rem; margin: 14vh auto 0; padding: 0 20px; }
+  .eyebrow { font: 600 12px/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #4a5661; margin: 0; }
+  h1 { font: 700 27px/1.15 "Helvetica Neue", Arial, sans-serif; margin: 12px 0 10px; }
+  form { display: flex; gap: 8px; margin: 18px 0 8px; flex-wrap: wrap; }
+  input { flex: 1 1 14rem; font: 15px/1.2 ui-monospace, Menlo, Consolas, monospace; padding: 9px 10px; border: 1px solid #c5cec8; border-radius: 3px; background: #fff; color: inherit; }
+  button { font: 600 14px/1 "Helvetica Neue", Arial, sans-serif; padding: 10px 16px; border: 0; border-radius: 3px; background: #0c675c; color: #fff; cursor: pointer; }
+  input:focus-visible, button:focus-visible { outline: 2px solid #0c675c; outline-offset: 2px; }
+  #msg { min-height: 1.5em; color: #4a5661; font-size: 14px; }
+  #msg.err { color: #a12a1c; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">XD² Lab · shared page</p>
+  <h1>This page is shared with collaborators</h1>
+  <p>Open it with the full link you were sent, or enter the passphrase.</p>
+  <form id="f" autocomplete="off"><input id="k" type="password" placeholder="passphrase" aria-label="Passphrase" autocomplete="off" spellcheck="false"><button type="submit">Open</button></form>
+  <p id="msg" role="status"></p>
+  <noscript><p>This page needs JavaScript.</p></noscript>
+</main>
+<script>
+(function () {
+  var msg = document.getElementById("msg");
+  function say(t, err) { msg.textContent = t; msg.className = err ? "err" : ""; }
+  if (!window.crypto || !crypto.subtle || typeof DecompressionStream === "undefined") {
+    say("This browser cannot open the page. Please use a current version of Chrome, Edge, Firefox or Safari.", true);
+    return;
+  }
+  async function open(pass) {
+    say("Opening…");
+    var res = await fetch("payload.bin", { cache: "no-cache" });
+    if (!res.ok) throw new Error("payload not found (" + res.status + ")");
+    var u = new Uint8Array(await res.arrayBuffer());
+    if (String.fromCharCode(u[0], u[1], u[2], u[3]) !== "XD2S" || u[4] !== 1) throw new Error("unknown payload format");
+    var it = ((u[5] << 24) >>> 0) + (u[6] << 16) + (u[7] << 8) + u[8];
+    var salt = u.slice(9, 25), iv = u.slice(25, 37), ct = u.slice(37);
+    var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+    var key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: it, hash: "SHA-256" }, base,
+      { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    var plain;
+    try { plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, ct); }
+    catch (e) { var err = new Error("bad key"); err.badKey = true; throw err; }
+    var html = await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+    try { sessionStorage.setItem("xd2-share-key", pass); } catch (e) {}
+    document.open(); document.write(html); document.close();
+  }
+  function attempt(p, fromLink) {
+    open(p.trim()).catch(function (e) {
+      if (e.badKey) say(fromLink ? "The key in this link did not work. Enter the passphrase instead." : "That passphrase did not work.", true);
+      else say("The page could not be loaded: " + e.message, true);
+    });
+  }
+  var m = location.hash.match(/(?:^#|&)k=([^&]+)/), s = null;
+  try { s = sessionStorage.getItem("xd2-share-key"); } catch (e) {}
+  if (m) attempt(decodeURIComponent(m[1]), true); else if (s) attempt(s, false);
+  document.getElementById("f").addEventListener("submit", function (e) {
+    e.preventDefault(); var v = document.getElementById("k").value; if (v) attempt(v, false);
+  });
+})();
+</script>
+</body>
+</html>

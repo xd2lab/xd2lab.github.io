@@ -187,6 +187,11 @@ collections:
 
 # Defaults
 defaults:
+  # share/: unlisted pages for collaborators, kept out of sitemap.xml (no nav entry, no links)
+  - scope:
+      path: "share"
+    values:
+      sitemap: false
   # _posts
   - scope:
       path: ""
