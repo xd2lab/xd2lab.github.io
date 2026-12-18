@@ -1,5 +1,6 @@
 /* Script of web_viewer.html. A file of its own, because the site joins the lines of its HTML pages in production,
    which turns everything after a line comment into a comment. */
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const f = document.getElementById('jp-film'); f.autoplay = false; f.pause(); }
 (async function () {
   const BASE = '/jet-pairing/', $ = (id) => document.getElementById('jp-' + id), NS = 'http://www.w3.org/2000/svg';
   const B = await (await fetch(BASE + 'branch.json')).json();

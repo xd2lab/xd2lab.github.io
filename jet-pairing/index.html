@@ -9,6 +9,10 @@ permalink: /jet-pairing/
 #jp *{box-sizing:border-box}
 #jp h1{font-family:inherit;font-size:34px;line-height:1.15;letter-spacing:-.025em;color:var(--ink);margin:0 0 8px;padding:0;border:0}
 #jp p{margin:0 0 14px;max-width:760px}
+#jp h2{font-family:inherit;font-size:24px;line-height:1.2;color:var(--ink);margin:30px 0 4px;padding:0;border:0}
+#jp .film{display:block;margin:0}
+#jp .film video{display:block;width:100%;height:auto;background:#fff}
+#jp .film figcaption{margin:0;padding:10px 14px;border-top:1px solid var(--rule);font-size:15px;line-height:1.45;color:var(--text)}
 #jp .card{border:1px solid #c8d9e2;border-radius:10px;overflow:hidden;background:#fff}
 #jp svg{display:block;width:100%;height:auto;font-family:inherit}
 #jp .states{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;background:#f4f7fa;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
@@ -30,14 +34,23 @@ permalink: /jet-pairing/
 </style>
 <main id="jp">
   <h1>Where do the vortex rings merge?</h1>
-  <p>A jet forced at a single frequency sheds a street of vortex rings. At one Reynolds number and the same forcing, the rings can merge at three different distances from the nozzle, or not at all. Pick a state on the curve and turn it around.</p>
+  <p>A jet forced at a single frequency sheds a street of vortex rings. At one Reynolds number and the same forcing, the rings can merge at three different distances from the nozzle, or not at all.</p>
+  <figure class="card film">
+    <video id="jp-film" autoplay muted loop playsinline controls preload="metadata" width="1600" height="900" poster="/jet-pairing/rings.jpg" aria-label="Vortex rings of three states of the same jet moving downstream and merging at different distances from the nozzle">
+      <source src="/jet-pairing/rings.mp4" type="video/mp4">
+      <a href="/jet-pairing/rings.mp4">Download the movie</a>
+    </video>
+    <figcaption>Three states of the same jet. The front half is cut away: the cut shows the vorticity, and the rings stand behind it. Rings turn orange as they pass the pairing location.</figcaption>
+  </figure>
+  <h2>Turn the rings around</h2>
+  <p>Pick a state on the curve.</p>
   <div class="card">
     <svg id="jp-chart" viewBox="0 0 1000 318" role="img" aria-label="Branch of paired states: Reynolds number against pairing location, with the seven states at one Reynolds number"></svg>
     <div class="states" id="jp-states" role="group" aria-label="State"></div>
     <div class="view" id="jp-view"><span class="note" id="jp-note">Drag to rotate. Click, then scroll to zoom.</span></div>
     <div class="info"><span id="jp-info" aria-live="polite"></span><span class="key" style="--c:var(--up)">rings upstream of the pairing location</span><span class="key" style="--c:var(--down)">merged rings downstream</span><button class="reset" id="jp-reset" type="button">Reset view</button></div>
   </div>
-  <small>Axisymmetric Navier&ndash;Stokes computation, with the forcing at Strouhal number 0.6 and 5&nbsp;% amplitude, at a Reynolds number 0.30 below the pairing threshold (<i>Re</i><sub>c</sub>&nbsp;=&nbsp;1387.7 on this grid). Each view shows one instant, revolved about the axis. The surface is one level of azimuthal vorticity, the same for all states, and the cut shows the vorticity inside the rings. Sicheng He, University of Tennessee, Knoxville. Made with PyVista and vtk.js.</small>
+  <small>Axisymmetric Navier&ndash;Stokes computation, with the forcing at Strouhal number 0.6 and 5&nbsp;% amplitude, at a Reynolds number 0.30 below the pairing threshold (<i>Re</i><sub>c</sub>&nbsp;=&nbsp;1387.7 on this grid). Each view shows one instant, revolved about the axis; the movie repeats two forcing periods at a Reynolds number 0.21 above the threshold. The surface is one level of azimuthal vorticity, the same for all states, and the cut shows the vorticity inside the rings. Sicheng He, University of Tennessee, Knoxville. Made with PyVista and vtk.js.</small>
 </main>
 <script>window.global = window.global || {};</script>
 <script src="/jet-pairing/viewer.js"></script>
