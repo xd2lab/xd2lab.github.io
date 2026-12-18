@@ -34,7 +34,7 @@ The simulation below was computed using [ADflow](https://github.com/mdolab/adflo
 Rohit presented this work at the [NASA Ames Applied Modeling & Simulation (AMS) Seminar Series](https://www.nas.nasa.gov/pubs/ams/2026/07-02-26.html) on July 2, 2026 ([slides](https://www.nas.nasa.gov/assets/nas/pdf/ams/2026/AMS_20260702_Kanchi.pdf)).
 
 <figure class="lab-figure">
-  <a href="https://www.nas.nasa.gov/pubs/ams/2026/07-02-26.html" target="_blank"><img src="../images/research/nasa_ams_seminar.jpg" alt="Transonic Buffet Alleviation via Linear Stability Adjoint, NASA Ames AMS Seminar" style="max-width: 800px; border: 1px solid #d8d8d8; border-radius: 6px;"></a>
+  <a href="https://www.nas.nasa.gov/pubs/ams/2026/07-02-26.html" target="_blank"><img src="../images/research/nasa_ams_seminar.jpg" alt="Transonic Buffet Alleviation via Linear Stability Adjoint, NASA Ames AMS Seminar" style="width: 100%; max-width: 800px; border: 1px solid #d8d8d8; border-radius: 6px;"></a>
   <figcaption>Watch the recording of &ldquo;Transonic Buffet Alleviation via Linear Stability Adjoint&rdquo; on the <a href="https://www.nas.nasa.gov/pubs/ams/2026/07-02-26.html" target="_blank">NASA Ames AMS seminar page</a> (July 2, 2026).</figcaption>
 </figure>
 
@@ -70,6 +70,14 @@ We develop spectral and frequency-domain frameworks that replace brute-force tim
 Our work follows a natural progression: **represent** the motion via time-spectral methods, **generalize** to multi-frequency motion via torus methods, and **characterize stability** of the represented motion via Floquet theory.
 
 Key contributions include the **torus time-spectral method (TTSM)** that lifts governing equations to an extended angular phase space with **spectral convergence**, **spectral Floquet analysis** for orbital stability of periodic systems, **time-spectral resolvent analysis** for frequency response of periodically varying base flows, and the **first fully coupled CFD–FEA time-spectral aeroelastic solver** that captures forced periodic wing oscillations in the frequency domain at a **fraction of the cost** of time marching.
+
+<figure class="lab-figure" id="jet-pairing">
+  <video autoplay muted loop controls playsinline preload="metadata" width="1600" height="900" poster="https://xd2lab.github.io/jet-pairing/rings.jpg" aria-label="Vortex rings of three states of the same forced jet, merging at different distances from the nozzle" style="width: 100%; max-width: 1100px; height: auto; background: #fff; border: 1px solid #d8d8d8; border-radius: 6px;">
+    <source src="https://xd2lab.github.io/jet-pairing/rings.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <figcaption>Where do the vortex rings of a forced jet merge? These three states share the same Reynolds number and the same forcing, yet their rings merge at different distances from the nozzle. Our time-spectral solver computes unstable periodic states (U1) as readily as stable ones (S1, S2). <a href="https://xd2lab.github.io/jet-pairing/">Turn, pause and compare them in the interactive film</a>.</figcaption>
+</figure>
 
 __Publication:__
 
