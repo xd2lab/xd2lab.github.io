@@ -156,11 +156,12 @@ author_profile: false
     <div class="citation-title">Citation</div>
     <p>Kanchi, Melanson, Somasekharan, Pan, and He. "UniFoil: A Universal Dataset of Airfoils." Harvard Dataverse, 2025. DOI: 10.7910/DVN/VQGWC4</p>
     <p>Paper: <a href="https://arxiv.org/abs/2505.21124" target="_blank">arXiv:2505.21124</a></p>
+    <p>The data moved from Harvard Dataverse to <a href="https://huggingface.co/datasets/rkanchi/UniFoil" target="_blank">Hugging Face</a> in May 2026. The DOI above still works and points to the new location.</p>
   </div>
 
   <div class="links">
     <a href="https://github.com/rohitroxkp7/UniFoil" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-    <a href="https://doi.org/10.7910/DVN/VQGWC4" target="_blank"><i class="fas fa-database"></i> Harvard Dataverse</a>
+    <a href="https://huggingface.co/datasets/rkanchi/UniFoil" target="_blank"><i class="fas fa-database"></i> Data (Hugging Face)</a>
     <a href="https://arxiv.org/abs/2505.21124" target="_blank"><i class="fas fa-file-alt"></i> Paper</a>
     <a href="https://unifoildocs.readthedocs.io" target="_blank"><i class="fas fa-book"></i> Documentation</a>
   </div>
