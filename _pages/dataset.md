@@ -34,6 +34,23 @@ author_profile: false
   line-height: 1.6;
 }
 
+.dataset-card .preview {
+  display: block;
+  margin: 0 0 1.2em;
+}
+
+.dataset-card .preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dataset-card .preview figcaption {
+  margin-top: 0.5em;
+  font-size: 0.85em;
+  color: #666;
+}
+
 .dataset-card .stats {
   display: flex;
   flex-wrap: wrap;
@@ -123,6 +140,11 @@ author_profile: false
   <div class="description">
     <p>UniFoil is a comprehensive dataset comprising <strong>500,000 computational simulations</strong> of 2D airfoils, designed for machine learning applications in aerodynamic analysis and design optimization. The dataset covers multiple flow regimes including subsonic and transonic conditions.</p>
   </div>
+
+  <figure class="preview">
+    <img src="../images/dataset/unifoil-mach.png" width="1976" height="1144" alt="Mach number fields around six airfoils at free-stream Mach numbers from 0.35 to 0.75. The supersonic region above the airfoil is absent at first, then grows and ends in a shock.">
+    <figcaption>Local Mach number in six simulations from the fully turbulent set, from subsonic to transonic flow.</figcaption>
+  </figure>
 
   <div class="stats">
     <div class="stat-item">
