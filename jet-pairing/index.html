@@ -1,0 +1,118 @@
+---
+layout: default
+title: "Where do the vortex rings merge?"
+excerpt: "Seven states of one forced jet at the same Reynolds number, in 3-D."
+permalink: /jet-pairing/
+---
+<style>
+#jp{--ink:#15364d;--text:#40596a;--rule:#d6e1e7;--up:#6f8fae;--down:#f47230;width:min(1080px,calc(100% - 40px));margin:28px auto 48px;font-family:"Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);font-size:17px;line-height:1.5}
+#jp *{box-sizing:border-box}
+#jp h1{font-family:inherit;font-size:34px;line-height:1.15;letter-spacing:-.025em;color:var(--ink);margin:0 0 8px;padding:0;border:0}
+#jp p{margin:0 0 14px;max-width:760px}
+#jp .card{border:1px solid #c8d9e2;border-radius:10px;overflow:hidden;background:#fff}
+#jp svg{display:block;width:100%;height:auto;font-family:inherit}
+#jp .states{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;background:#f4f7fa;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+#jp .states button{font:inherit;font-size:15px;line-height:20px;padding:6px 12px;border:1px solid #bfced8;border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
+#jp .states button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+#jp button:focus-visible{outline:3px solid #108489;outline-offset:2px}
+#jp .view{position:relative;height:clamp(230px,34vw,370px);background:#fff}
+#jp .view>div.scene{position:absolute;inset:0;visibility:hidden}
+#jp .view>div.scene.on{visibility:visible}
+#jp .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;margin:0;max-width:none}
+#jp .note{position:absolute;right:12px;bottom:8px;font-size:13px;background:#ffffffd9;padding:2px 8px;border-radius:4px;pointer-events:none}
+#jp .info{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:10px 14px;border-top:1px solid var(--rule);font-size:15px}
+#jp .info b{color:var(--ink)}
+#jp .key::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+#jp .reset{margin-left:auto;font:inherit;font-size:14px;background:none;border:0;color:#006f71;font-weight:700;cursor:pointer;padding:4px}
+@media(max-width:600px){#jp h1{font-size:28px}#jp svg text{font-size:24px}#jp svg tspan{font-size:17px}}
+#jp small{display:block;margin-top:14px;font-size:14px;max-width:860px}
+</style>
+<main id="jp">
+  <h1>Where do the vortex rings merge?</h1>
+  <p>A jet forced at a single frequency sheds a street of vortex rings. At one Reynolds number and the same forcing, the rings can merge at three different distances from the nozzle, or not at all. Pick a state on the curve and turn it around.</p>
+  <div class="card">
+    <svg id="jp-chart" viewBox="0 0 1000 318" role="img" aria-label="Branch of paired states: Reynolds number against pairing location, with the seven states at one Reynolds number"></svg>
+    <div class="states" id="jp-states" role="group" aria-label="State"></div>
+    <div class="view" id="jp-view"><span class="note" id="jp-note">Drag to rotate. Click, then scroll to zoom.</span></div>
+    <div class="info"><span id="jp-info" aria-live="polite"></span><span class="key" style="--c:var(--up)">rings upstream of the pairing location</span><span class="key" style="--c:var(--down)">merged rings downstream</span><button class="reset" id="jp-reset" type="button">Reset view</button></div>
+  </div>
+  <small>Axisymmetric Navier&ndash;Stokes computation, with the forcing at Strouhal number 0.6 and 5&nbsp;% amplitude, at a Reynolds number 0.30 below the pairing threshold (<i>Re</i><sub>c</sub>&nbsp;=&nbsp;1387.7 on this grid). Each view shows one instant, revolved about the axis. The surface is one level of azimuthal vorticity, the same for all states, and the cut shows the vorticity inside the rings. Sicheng He, University of Tennessee, Knoxville. Made with PyVista and vtk.js.</small>
+</main>
+<script>window.global = window.global || {};</script>
+<script src="/jet-pairing/viewer.js"></script>
+<script>
+(async function () {
+  const BASE = '/jet-pairing/', $ = (id) => document.getElementById('jp-' + id), NS = 'http://www.w3.org/2000/svg';
+  const B = await (await fetch(BASE + 'branch.json')).json();
+  const order = ['S3', 'U2', 'S2', 'U1', 'S1', 'P1', 'T'], stable = (s) => s === 'T' || s[0] === 'S';
+  const one = (v) => (Math.round(v * 10 + 1e-6) / 10).toFixed(1);   // 9.95 is 10.0, as in the paper
+  const name = (s) => s === 'T' ? 'Unpaired' : s;
+
+  // ---- the branch
+  const X = (z) => 60 + (z - 4.4) / (14.4 - 4.4) * 920, Y = (v) => 22 + (4.2 - v) / 7.2 * 236, svg = $('chart');
+  const el = (tag, at, text) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text) e.textContent = text; svg.appendChild(e); return e; };
+  const label = { 'font-size': 14, fill: '#40596a' };
+  el('clipPath', { id: 'jp-clip' }).appendChild(Object.assign(document.createElementNS(NS, 'rect'))); 
+  const rc = svg.querySelector('#jp-clip rect'); for (const [k, v] of Object.entries({ x: 60, y: 14, width: 920, height: 246 })) rc.setAttribute(k, v);
+  for (const v of [-2, 0, 2, 4]) { el('line', { x1: 60, x2: 980, y1: Y(v), y2: Y(v), stroke: '#e6edf1' }); el('text', { x: 52, y: Y(v) + 5, 'text-anchor': 'end', ...label }, String(v).replace('-', '\u2212')); }
+  for (let z = 5; z <= 14; z++) el('text', { x: X(z), y: 277, 'text-anchor': 'middle', ...label }, z);
+  el('text', { x: 520, y: 308, 'text-anchor': 'middle', ...label }, 'Pairing location, jet diameters from the nozzle');
+  const yl = el('text', { transform: 'translate(16 140) rotate(-90)', 'text-anchor': 'middle', ...label }, 'Re \u2212 Re'); const sub = document.createElementNS(NS, 'tspan'); sub.setAttribute('dy', 4); sub.setAttribute('font-size', 10); sub.textContent = 'c'; yl.appendChild(sub);
+  el('line', { x1: 60, x2: 980, y1: Y(B.cut), y2: Y(B.cut), stroke: '#40596a', 'stroke-dasharray': '2 4' });
+  for (const s of B.segments) el('polyline', { points: s.p.map((q) => X(q[0]).toFixed(1) + ',' + Y(q[1]).toFixed(1)).join(' '), fill: 'none', stroke: s.kind === 'none' ? '#8a9aa6' : '#15364d', 'stroke-width': s.kind === 'none' ? 1.2 : 2.4, 'stroke-dasharray': s.kind === 'unstable' ? '7 5' : 'none', 'clip-path': 'url(#jp-clip)' });
+  el('line', { x1: 690, x2: 724, y1: 34, y2: 34, stroke: '#15364d', 'stroke-width': 2.4 }); el('text', { x: 732, y: 40, ...label }, 'stable');
+  el('line', { x1: 830, x2: 864, y1: 34, y2: 34, stroke: '#15364d', 'stroke-width': 2.4, 'stroke-dasharray': '7 5' }); el('text', { x: 872, y: 40, ...label }, 'unstable');
+  const dot = {}, btn = {};
+  for (const s of order) {
+    const b = btn[s] = document.createElement('button'); b.type = 'button'; b.textContent = name(s) + (stable(s) ? '' : ' (unstable)'); b.onclick = () => show(s); $('states').appendChild(b);
+    if (s === 'T') continue;
+    el('text', { x: X(B.zp[s]) + 12, y: Y(B.cut) + (s[0] === 'S' ? -11 : 24), 'font-size': 15, 'font-weight': 700, fill: '#15364d', stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' }, s);
+    dot[s] = el('circle', { cx: X(B.zp[s]), cy: Y(B.cut), r: 7, fill: stable(s) ? '#15364d' : '#fff', stroke: '#15364d', 'stroke-width': 2.4 });
+    const hit = el('circle', { cx: X(B.zp[s]), cy: Y(B.cut), r: 20, fill: 'transparent', style: 'cursor:pointer' }); hit.addEventListener('click', () => show(s));
+    const t = document.createElementNS(NS, 'title'); t.textContent = s + (stable(s) ? ', stable' : ', unstable') + ', pairing location ' + one(B.zp[s]); hit.appendChild(t);
+  }
+
+  // ---- the 3-D views: one vtk.js window per state, loaded when first shown; the camera goes along
+  const view = $('view'), win = {}; let cur = null, dir = null, zoom = false;
+  view.addEventListener('wheel', (e) => { if (!zoom) e.stopPropagation(); }, { capture: true, passive: true });
+  view.addEventListener('pointerdown', () => { zoom = true; }); view.addEventListener('pointerleave', () => { zoom = false; });
+  const scene = (s) => win[s].rw.getRenderers().find((r) => r.getViewProps().length);   // the viewer also has an empty one
+  const camera = (s) => scene(s).getActiveCamera();
+  const get = (c) => ({ p: c.getPosition(), f: c.getFocalPoint(), u: c.getViewUp() });
+  function put(s, c) { const a = camera(s); a.setPosition(...c.p); a.setFocalPoint(...c.f); a.setViewUp(...c.u); scene(s).resetCameraClippingRange(); win[s].rw.render(); }
+  function load(s) {
+    const d = document.createElement('div'); d.className = 'scene'; view.prepend(d);
+    win[s] = { d }; OfflineLocalView.load(d, { fileURL: BASE + s + '.vtksz' }); win[s].rw = window.global.renderWindow;
+    return win[s].ready = new Promise((ok, no) => { const t0 = Date.now(); (function poll() { if (scene(s)) return requestAnimationFrame(ok); if (Date.now() - t0 > 60000) return no(new Error('timeout')); setTimeout(poll, 60); })(); });
+  }
+  // Same direction for every screen; the distance makes the street (z = 0 to 14) fill the width.
+  function fit(s) {
+    const c = get(camera(s)), d = c.p.map((v, i) => v - c.f[i]), n = Math.hypot(...d), h = Math.tan(camera(s).getViewAngle() * Math.PI / 360);
+    const f = [6.9, 0, 0], L = Math.max(7.4 / (h * view.clientWidth / view.clientHeight), 2.4 / h) + 1.2;
+    return { p: f.map((v, i) => v + d[i] / n * L), f, u: c.u };
+  }
+  async function show(s) {
+    const from = cur; cur = s;
+    for (const k of order) { btn[k].setAttribute('aria-pressed', k === s); if (dot[k]) { dot[k].setAttribute('r', k === s ? 10 : 7); dot[k].setAttribute('stroke', k === s ? '#f47230' : '#15364d'); } }
+    $('info').innerHTML = s === 'T' ? '<b>Unpaired street</b>, stable: the rings do not merge.' : '<b>' + s + '</b>, ' + (stable(s) ? 'stable' : 'unstable') + ': pairing location ' + one(B.zp[s]) + ' diameters.';
+    const note = $('note'); 
+    try {
+      const keep = from && win[from] && win[from].done ? get(camera(from)) : null;
+      if (!win[s]) { note.textContent = 'Loading\u2026'; load(s); }
+      await win[s].ready; win[s].done = true; if (!dir) dir = get(camera(s));
+      if (cur !== s) return;
+      put(s, keep || fit(s));
+      for (const k in win) win[k].d.classList.toggle('on', k === s);
+      note.textContent = 'Drag to rotate. Click, then scroll to zoom.'; document.body.dataset.jpReady = s;
+    } catch (e) {
+      console.error('3-D view:', e);
+      const i = document.createElement('img'); i.src = BASE + s + '.still.png'; i.alt = 'Vortex rings of state ' + name(s); if (win[s]) { win[s].d.replaceChildren(i); for (const k in win) win[k].d.classList.toggle('on', k === s); }
+      note.textContent = 'The 3-D view could not start; this is a still image.'; document.body.dataset.jpReady = 'still';
+    }
+  }
+  $('reset').onclick = () => { if (cur && win[cur] && win[cur].done) { put(cur, dir); put(cur, fit(cur)); } };
+  let width = view.clientWidth;                  // a new width (rotated phone) frames the street again
+  new ResizeObserver(() => { if (view.clientWidth !== width) { width = view.clientWidth; if (cur && win[cur] && win[cur].done) requestAnimationFrame(() => put(cur, fit(cur))); } }).observe(view);
+  window.jpShow = show; const h = location.hash.slice(1); show(order.includes(h) ? h : 'S2');
+})();
+</script>
